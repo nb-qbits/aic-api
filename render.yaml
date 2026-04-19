@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: aic-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard           # needs ~2GB RAM for AIC silicon DB + sweep
+    healthCheckPath: /health
+    envVars:
+      - key: AIC_API_KEY
+        generateValue: true  # Render auto-generates — copy from dashboard after deploy
